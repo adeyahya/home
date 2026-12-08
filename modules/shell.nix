@@ -19,6 +19,10 @@
 
       # Load dirty file :p
       [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+      # Suffix aliases
+      alias -s md="bat"
+      alias -s json="jq ."
     '';
   };
 
