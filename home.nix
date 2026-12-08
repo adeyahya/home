@@ -1,8 +1,8 @@
-
-{ pkgs, ...}:
+{ ... }:
 
 {
   imports = [
+    ./modules/git.nix
     ./modules/macos.nix
     ./modules/neovim
     ./modules/starship.nix
