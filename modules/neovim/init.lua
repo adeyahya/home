@@ -80,7 +80,37 @@ vim.lsp.config("lua_ls", {
   },
 })
 
+vim.lsp.config("nil_ls", {
+  comd = { "nil" },
+  filetypes = { "nix" },
+  root_markers = { "flakes.nix", ".git" },
+  settings = {
+    ["nil"] = {
+      formatting = {
+        command = { "nixfmt" },
+      },
+    },
+  },
+})
+
 vim.lsp.enable({ "vtsls", "rust_analyzer", "lua_ls", "nil_ls" })
+
+-- auto indent for nix file
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "nix" },
+  callback = function()
+    vim.treesitter.start()
+    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end
+})
+
+-- auto format on save for nix
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.nix",
+  callback = function()
+    vim.lsp.buf.format({ async = false })
+  end,
+})
 
 -- LSP Keymap
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -110,4 +140,16 @@ require("conform").setup({
     timeout_ms = 500,
     lsp_fallback = true,
   },
+})
+
+-- plugins
+require("ibl").setup({
+  -- scope = {
+  --   enabled = true,
+  --   show_start = false,
+  --   show_end = false,
+  -- },
+  -- exclude = {
+  --   filetypes = { "help", "oil", "TelescopePrompt" },
+  -- },
 })

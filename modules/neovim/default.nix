@@ -6,7 +6,6 @@
     viAlias = true;
     vimAlias = true;
 
-
     extraPackages = with pkgs; [
       lua-language-server
       nil # Nix LSP
@@ -14,6 +13,7 @@
       fd
       gcc # compile treesitter when needed
       nil
+      nixfmt
 
       # Typescript / Javascript
       vtsls # faster TS LSP
@@ -43,6 +43,9 @@
       blink-cmp
       conform-nvim
       (nvim-treesitter.withAllGrammars) # Install all parser Treesitter
+
+      # Decorations
+      indent-blankline-nvim
     ];
 
     # calling Lua config from separate file
