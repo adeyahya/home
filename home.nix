@@ -3,10 +3,11 @@
 
 {
   imports = [
+    ./modules/macos.nix
     ./modules/neovim
     ./modules/starship.nix
     ./modules/helix.nix
-    ./modules/zsh.nix
+    ./modules/shell.nix
   ];
 
   home.username = "adeyahya";
