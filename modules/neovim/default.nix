@@ -1,10 +1,16 @@
 { pkgs, ... }:
 {
+  # Map ./lua folder to ~/.config/nvim/lua
+  xdg.configFile."nvim/lua".source = ./lua;
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+
+    # calling Lua config from separate file
+    initLua = builtins.readFile ./init.lua;
 
     extraPackages = with pkgs; [
       lua-language-server
@@ -26,7 +32,8 @@
 
     # Install plugin directly from nixpkgs
     plugins = with pkgs.vimPlugins; [
-      tokyonight-nvim
+      gruvbox-nvim
+      auto-dark-mode-nvim
       lualine-nvim
       telescope-nvim
       plenary-nvim
@@ -47,8 +54,5 @@
       # Decorations
       indent-blankline-nvim
     ];
-
-    # calling Lua config from separate file
-    initLua = builtins.readFile ./init.lua;
   };
 }
